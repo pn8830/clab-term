@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clab-term"
+dynamic = ["version"]
+description = "A small TUI for running commands on containerlab nodes"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["textual>=8"]
+
+[project.scripts]
+clab-term = "clab_term:main"
+
+[tool.setuptools]
+py-modules = ["clab_term"]
+
+[tool.setuptools.dynamic]
+version = { attr = "clab_term.__version__" }
